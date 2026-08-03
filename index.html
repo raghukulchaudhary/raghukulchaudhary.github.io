@@ -348,7 +348,54 @@
       border: 1px solid var(--border);
       display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
     }
-    .cert-btn {
+    .cert-logo {
+      width: 44px; height: 44px; object-fit: contain;
+      border-radius: 8px; padding: 4px; flex-shrink: 0;
+    }
+    .cert-wrapper {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.2rem;
+    }
+    .cert-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .cert-header {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      padding: 1.1rem 1.2rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .cert-header:hover { background: rgba(124,58,237,0.06); }
+    .cert-arrow {
+      font-size: 1rem; color: var(--violet);
+      transition: transform 0.3s;
+      flex-shrink: 0; margin-left: 0.5rem;
+    }
+    .cert-item.open .cert-arrow { transform: rotate(180deg); }
+    .cert-body {
+      padding: 0 1.2rem;
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+      display: flex; flex-direction: column; gap: 0.7rem;
+    }
+    .cert-item.open .cert-body {
+      max-height: 120px;
+      padding: 0 1.2rem 1.2rem;
+    }
+    .cert-date {
+      font-size: 0.78rem; color: var(--muted); line-height: 1.6;
+    }
+    @media (max-width: 768px) {
+      .cert-wrapper {
+        grid-template-columns: 1fr;
+        gap: 0.6rem;
+      }
+    }
       display: inline-block;
       font-size: 0.76rem; font-weight: 600;
       padding: 0.35rem 0.9rem; border-radius: 6px;
@@ -733,150 +780,212 @@
     <div class="sec-eye">Certifications &amp; Licences</div>
     <h2>Credentials</h2>
     <p class="sec-sub">Professional certifications and licences earned across quality, regulatory, cybersecurity, and technical domains.</p>
-    <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap:1.2rem;">
 
-      <div class="edu-card fi" style="flex-direction:column; gap:0.8rem;">
-        <div style="display:flex; align-items:center; gap:0.8rem;">
-          <img src="KSU.png" alt="KSU" style="width:44px;height:44px;object-fit:contain;border-radius:8px;background:#fff;padding:4px;flex-shrink:0;" />
-          <div>
-            <div class="edu-deg">Six Sigma Green Belt (CSSGB)</div>
-            <div class="edu-sch">Kennesaw State University</div>
+    <!-- Desktop: grid | Mobile: accordion -->
+    <div class="cert-wrapper">
+
+      <div class="cert-item fi">
+        <div class="cert-header" onclick="toggleCert(this)">
+          <div style="display:flex; align-items:center; gap:0.8rem;">
+            <img src="KSU.png" alt="KSU" class="cert-logo" style="background:#fff;" />
+            <div>
+              <div class="edu-deg">Six Sigma Green Belt (CSSGB)</div>
+              <div class="edu-sch">Kennesaw State University</div>
+            </div>
           </div>
+          <span class="cert-arrow">▾</span>
         </div>
-        <div style="font-size:0.78rem; color:var(--muted); line-height:1.6;">Issued Dec 2025 <br></div>
-        <a href="https://www.coursera.org/account/accomplishments/specialization/certificate/7FR4UGD1QQEU" target="_blank" class="cert-btn">View Certificate ↗</a>
+        <div class="cert-body">
+          <div class="cert-date">Issued Dec 2025</div>
+          <a href="https://www.coursera.org/account/accomplishments/specialization/certificate/7FR4UGD1QQEU" target="_blank" class="cert-btn">View Certificate ↗</a>
+        </div>
       </div>
 
-      <div class="edu-card fi" style="flex-direction:column; gap:0.8rem;">
-        <div style="display:flex; align-items:center; gap:0.8rem;">
-          <img src="mastermind.png" alt="Mastermind" style="width:44px;height:44px;object-fit:contain;border-radius:8px;background:#fff;padding:4px;flex-shrink:0;" />
-          <div>
-            <div class="edu-deg">ISO/IEC 27001:2022 Lead Auditor</div>
-            <div class="edu-sch">Mastermind Assurance</div>
+      <div class="cert-item fi">
+        <div class="cert-header" onclick="toggleCert(this)">
+          <div style="display:flex; align-items:center; gap:0.8rem;">
+            <img src="mastermind.png" alt="Mastermind" class="cert-logo" style="background:#fff;" />
+            <div>
+              <div class="edu-deg">ISO/IEC 27001:2022 Lead Auditor</div>
+              <div class="edu-sch">Mastermind Assurance</div>
+            </div>
           </div>
+          <span class="cert-arrow">▾</span>
         </div>
-        <div style="font-size:0.78rem; color:var(--muted); line-height:1.6;">Issued Dec 2025 &nbsp;·&nbsp; Expires Dec 2028 <br></div>
-        <a href="https://learn.mastermindassurance.com/certificates/hfw8nckfpf" target="_blank" class="cert-btn">View Certificate ↗</a>
+        <div class="cert-body">
+          <div class="cert-date">Issued Dec 2025 · Expires Dec 2028</div>
+          <a href="https://learn.mastermindassurance.com/certificates/hfw8nckfpf" target="_blank" class="cert-btn">View Certificate ↗</a>
+        </div>
       </div>
 
-      <div class="edu-card fi" style="flex-direction:column; gap:0.8rem;">
-        <div style="display:flex; align-items:center; gap:0.8rem;">
-          <img src="mastermind.png" alt="Mastermind" style="width:44px;height:44px;object-fit:contain;border-radius:8px;background:#fff;padding:4px;flex-shrink:0;" />
-          <div>
-            <div class="edu-deg">ISO/IEC 42001:2023 Lead Auditor</div>
-            <div class="edu-sch">Mastermind Assurance</div>
+      <div class="cert-item fi">
+        <div class="cert-header" onclick="toggleCert(this)">
+          <div style="display:flex; align-items:center; gap:0.8rem;">
+            <img src="mastermind.png" alt="Mastermind" class="cert-logo" style="background:#fff;" />
+            <div>
+              <div class="edu-deg">ISO/IEC 42001:2023 Lead Auditor</div>
+              <div class="edu-sch">Mastermind Assurance</div>
+            </div>
           </div>
+          <span class="cert-arrow">▾</span>
         </div>
-        <div style="font-size:0.78rem; color:var(--muted); line-height:1.6;">Issued Dec 2025 &nbsp;·&nbsp; Expires Dec 2028 <br></div>
-        <a href="https://learn.mastermindassurance.com/certificates/5euth6md34" target="_blank" class="cert-btn">View Certificate ↗</a>
+        <div class="cert-body">
+          <div class="cert-date">Issued Dec 2025 · Expires Dec 2028</div>
+          <a href="https://learn.mastermindassurance.com/certificates/5euth6md34" target="_blank" class="cert-btn">View Certificate ↗</a>
+        </div>
       </div>
 
-      <div class="edu-card fi" style="flex-direction:column; gap:0.8rem;">
-        <div style="display:flex; align-items:center; gap:0.8rem;">
-          <img src="mastermind.png" alt="Mastermind" style="width:44px;height:44px;object-fit:contain;border-radius:8px;background:#fff;padding:4px;flex-shrink:0;" />
-          <div>
-            <div class="edu-deg">ISO/IEC 27701:2025 Lead Auditor</div>
-            <div class="edu-sch">Mastermind Assurance</div>
+      <div class="cert-item fi">
+        <div class="cert-header" onclick="toggleCert(this)">
+          <div style="display:flex; align-items:center; gap:0.8rem;">
+            <img src="mastermind.png" alt="Mastermind" class="cert-logo" style="background:#fff;" />
+            <div>
+              <div class="edu-deg">ISO/IEC 27701:2025 Lead Auditor</div>
+              <div class="edu-sch">Mastermind Assurance</div>
+            </div>
           </div>
+          <span class="cert-arrow">▾</span>
         </div>
-        <div style="font-size:0.78rem; color:var(--muted); line-height:1.6;">Issued Jun 2026 &nbsp;·&nbsp; Expires Jun 2029 </div>
-        <a href="https://www.credly.com/badges/b2c42adf-5082-4d5c-96e0-98c9234943e1/linked_in_profile" target="_blank" class="cert-btn">View Certificate ↗</a>
+        <div class="cert-body">
+          <div class="cert-date">Issued Jun 2026 · Expires Jun 2029</div>
+          <a href="https://www.credly.com/badges/b2c42adf-5082-4d5c-96e0-98c9234943e1/linked_in_profile" target="_blank" class="cert-btn">View Certificate ↗</a>
+        </div>
       </div>
 
-      <div class="edu-card fi" style="flex-direction:column; gap:0.8rem;">
-        <div style="display:flex; align-items:center; gap:0.8rem;">
-          <img src="CISCO.png" alt="Cisco" style="width:44px;height:44px;object-fit:contain;border-radius:8px;background:#fff;padding:4px;flex-shrink:0;" />
-          <div>
-            <div class="edu-deg">CISCO Endpoint Security</div>
-            <div class="edu-sch">Cisco</div>
+      <div class="cert-item fi">
+        <div class="cert-header" onclick="toggleCert(this)">
+          <div style="display:flex; align-items:center; gap:0.8rem;">
+            <img src="CISCO.png" alt="Cisco" class="cert-logo" style="background:#fff;" />
+            <div>
+              <div class="edu-deg">CISCO Endpoint Security</div>
+              <div class="edu-sch">Cisco</div>
+            </div>
           </div>
+          <span class="cert-arrow">▾</span>
         </div>
-        <div style="font-size:0.78rem; color:var(--muted); line-height:1.6;">Issued Jan 2026</div>
-        <a href="https://www.credly.com/badges/649fd4cd-51a8-475a-9a6c-532c3d610846/linked_in_profile" target="_blank" class="cert-btn">View Certificate ↗</a>
+        <div class="cert-body">
+          <div class="cert-date">Issued Jan 2026</div>
+          <a href="https://www.credly.com/badges/649fd4cd-51a8-475a-9a6c-532c3d610846/linked_in_profile" target="_blank" class="cert-btn">View Certificate ↗</a>
+        </div>
       </div>
 
-      <div class="edu-card fi" style="flex-direction:column; gap:0.8rem;">
-        <div style="display:flex; align-items:center; gap:0.8rem;">
-          <img src="Udemy.png" alt="Udemy" style="width:44px;height:44px;object-fit:contain;border-radius:8px;background:#fff;padding:4px;flex-shrink:0;" />
-          <div>
-            <div class="edu-deg">ISO 14971:2019 Risk Management</div>
-            <div class="edu-sch">Udemy</div>
+      <div class="cert-item fi">
+        <div class="cert-header" onclick="toggleCert(this)">
+          <div style="display:flex; align-items:center; gap:0.8rem;">
+            <img src="Udemy.png" alt="Udemy" class="cert-logo" style="background:#fff;" />
+            <div>
+              <div class="edu-deg">ISO 14971:2019 Risk Management</div>
+              <div class="edu-sch">Udemy</div>
+            </div>
           </div>
+          <span class="cert-arrow">▾</span>
         </div>
-        <div style="font-size:0.78rem; color:var(--muted); line-height:1.6;">Issued May 2025 </div>
-        <a href="https://www.udemy.com/certificate/UC-084b32c8-265f-4868-b3e2-141eb1973b1c/" target="_blank" class="cert-btn">View Certificate ↗</a>
+        <div class="cert-body">
+          <div class="cert-date">Issued May 2025</div>
+          <a href="https://www.udemy.com/certificate/UC-084b32c8-265f-4868-b3e2-141eb1973b1c/" target="_blank" class="cert-btn">View Certificate ↗</a>
+        </div>
       </div>
 
-      <div class="edu-card fi" style="flex-direction:column; gap:0.8rem;">
-        <div style="display:flex; align-items:center; gap:0.8rem;">
-          <img src="Udemy.png" alt="Udemy" style="width:44px;height:44px;object-fit:contain;border-radius:8px;background:#fff;padding:4px;flex-shrink:0;" />
-          <div>
-            <div class="edu-deg">ISO 13485:2016 Medical Devices QMS</div>
-            <div class="edu-sch">Udemy</div>
+      <div class="cert-item fi">
+        <div class="cert-header" onclick="toggleCert(this)">
+          <div style="display:flex; align-items:center; gap:0.8rem;">
+            <img src="Udemy.png" alt="Udemy" class="cert-logo" style="background:#fff;" />
+            <div>
+              <div class="edu-deg">ISO 13485:2016 Medical Devices QMS</div>
+              <div class="edu-sch">Udemy</div>
+            </div>
           </div>
+          <span class="cert-arrow">▾</span>
         </div>
-        <div style="font-size:0.78rem; color:var(--muted); line-height:1.6;">Issued May 2025 </div>
-        <a href="https://www.udemy.com/certificate/UC-4fc3422a-574c-487b-9b8c-f36efad785a4/" target="_blank" class="cert-btn">View Certificate ↗</a>
+        <div class="cert-body">
+          <div class="cert-date">Issued May 2025</div>
+          <a href="https://www.udemy.com/certificate/UC-4fc3422a-574c-487b-9b8c-f36efad785a4/" target="_blank" class="cert-btn">View Certificate ↗</a>
+        </div>
       </div>
 
-      <div class="edu-card fi" style="flex-direction:column; gap:0.8rem;">
-        <div style="display:flex; align-items:center; gap:0.8rem;">
-          <img src="Microsoft.png" alt="Microsoft" style="width:44px;height:44px;object-fit:contain;border-radius:8px;background:#fff;padding:4px;flex-shrink:0;" />
-          <div>
-            <div class="edu-deg">Career Essentials in Data Analysis</div>
-            <div class="edu-sch">Microsoft &amp; LinkedIn</div>
+      <div class="cert-item fi">
+        <div class="cert-header" onclick="toggleCert(this)">
+          <div style="display:flex; align-items:center; gap:0.8rem;">
+            <img src="Microsoft.png" alt="Microsoft" class="cert-logo" style="background:#fff;" />
+            <div>
+              <div class="edu-deg">Career Essentials in Data Analysis</div>
+              <div class="edu-sch">Microsoft &amp; LinkedIn</div>
+            </div>
           </div>
+          <span class="cert-arrow">▾</span>
         </div>
-        <div style="font-size:0.78rem; color:var(--muted); line-height:1.6;">Issued Apr 2025</div>
-        <a href="https://www.linkedin.com/learning/certificates/b8cca4a5c4d7f1978c10f9da64ca46de5e0e389797b797f05eaaf432256051a4" target="_blank" class="cert-btn">View Certificate ↗</a>
+        <div class="cert-body">
+          <div class="cert-date">Issued Apr 2025</div>
+          <a href="https://www.linkedin.com/learning/certificates/b8cca4a5c4d7f1978c10f9da64ca46de5e0e389797b797f05eaaf432256051a4" target="_blank" class="cert-btn">View Certificate ↗</a>
+        </div>
       </div>
 
-      <div class="edu-card fi" style="flex-direction:column; gap:0.8rem;">
-        <div style="display:flex; align-items:center; gap:0.8rem;">
-          <img src="Microsoft.png" alt="Microsoft" style="width:44px;height:44px;object-fit:contain;border-radius:8px;background:#fff;padding:4px;flex-shrink:0;" />
-          <div>
-            <div class="edu-deg">Career Essentials in Cybersecurity</div>
-            <div class="edu-sch">Microsoft &amp; LinkedIn</div>
+      <div class="cert-item fi">
+        <div class="cert-header" onclick="toggleCert(this)">
+          <div style="display:flex; align-items:center; gap:0.8rem;">
+            <img src="Microsoft.png" alt="Microsoft" class="cert-logo" style="background:#fff;" />
+            <div>
+              <div class="edu-deg">Career Essentials in Cybersecurity</div>
+              <div class="edu-sch">Microsoft &amp; LinkedIn</div>
+            </div>
           </div>
+          <span class="cert-arrow">▾</span>
         </div>
-        <div style="font-size:0.78rem; color:var(--muted); line-height:1.6;">Issued Apr 2025</div>
-        <a href="https://www.linkedin.com/learning/certificates/342e33e92da2e6450b449206996c63b258901d8ee4e49104182a6636feb80137" target="_blank" class="cert-btn">View Certificate ↗</a>
+        <div class="cert-body">
+          <div class="cert-date">Issued Apr 2025</div>
+          <a href="https://www.linkedin.com/learning/certificates/342e33e92da2e6450b449206996c63b258901d8ee4e49104182a6636feb80137" target="_blank" class="cert-btn">View Certificate ↗</a>
+        </div>
       </div>
 
-      <div class="edu-card fi" style="flex-direction:column; gap:0.8rem;">
-        <div style="display:flex; align-items:center; gap:0.8rem;">
-          <img src="CISCO.png" alt="Cisco" style="width:44px;height:44px;object-fit:contain;border-radius:8px;background:#fff;padding:4px;flex-shrink:0;" />
-          <div>
-            <div class="edu-deg">C++ Advanced</div>
-            <div class="edu-sch">Cisco</div>
+      <div class="cert-item fi">
+        <div class="cert-header" onclick="toggleCert(this)">
+          <div style="display:flex; align-items:center; gap:0.8rem;">
+            <img src="CISCO.png" alt="Cisco" class="cert-logo" style="background:#fff;" />
+            <div>
+              <div class="edu-deg">C++ Advanced</div>
+              <div class="edu-sch">Cisco</div>
+            </div>
           </div>
+          <span class="cert-arrow">▾</span>
         </div>
-        <div style="font-size:0.78rem; color:var(--muted); line-height:1.6;">Issued Aug 2026</div>
-        <a href="https://www.credly.com/badges/9e506bbd-2ba4-487b-a88f-dbd0721f5648/public_url" target="_blank" class="cert-btn">View Certificate ↗</a>
+        <div class="cert-body">
+          <div class="cert-date">Issued Aug 2026</div>
+          <a href="https://www.credly.com/badges/9e506bbd-2ba4-487b-a88f-dbd0721f5648/public_url" target="_blank" class="cert-btn">View Certificate ↗</a>
+        </div>
       </div>
 
-      <div class="edu-card fi" style="flex-direction:column; gap:0.8rem;">
-        <div style="display:flex; align-items:center; gap:0.8rem;">
-          <img src="google.png" alt="Google" style="width:44px;height:44px;object-fit:contain;border-radius:8px;background:#fff;padding:4px;flex-shrink:0;" />
-          <div>
-            <div class="edu-deg">Google Analytics Certification</div>
-            <div class="edu-sch">Google Digital Academy (Skillshop)</div>
+      <div class="cert-item fi">
+        <div class="cert-header" onclick="toggleCert(this)">
+          <div style="display:flex; align-items:center; gap:0.8rem;">
+            <img src="google.png" alt="Google" class="cert-logo" style="background:#fff;" />
+            <div>
+              <div class="edu-deg">Google Analytics Certification</div>
+              <div class="edu-sch">Google Digital Academy (Skillshop)</div>
+            </div>
           </div>
+          <span class="cert-arrow">▾</span>
         </div>
-        <div style="font-size:0.78rem; color:var(--muted); line-height:1.6;">Issued May 2026 &nbsp;·&nbsp; Expires May 2027</div>
-        <a href="https://skillshop.credential.net/83c0ec5f-80c4-45e7-911c-6e3caee9e271#acc.2yxdtEcM" target="_blank" class="cert-btn">View Certificate ↗</a>
+        <div class="cert-body">
+          <div class="cert-date">Issued May 2026 · Expires May 2027</div>
+          <a href="https://skillshop.credential.net/83c0ec5f-80c4-45e7-911c-6e3caee9e271#acc.2yxdtEcM" target="_blank" class="cert-btn">View Certificate ↗</a>
+        </div>
       </div>
 
-      <div class="edu-card fi" style="flex-direction:column; gap:0.8rem;">
-        <div style="display:flex; align-items:center; gap:0.8rem;">
-          <img src="Microsoft.png" alt="Microsoft" style="width:44px;height:44px;object-fit:contain;border-radius:8px;background:#fff;padding:4px;flex-shrink:0;" />
-          <div>
-            <div class="edu-deg">Career Essentials in Software Development</div>
-            <div class="edu-sch">Microsoft &amp; LinkedIn</div>
+      <div class="cert-item fi">
+        <div class="cert-header" onclick="toggleCert(this)">
+          <div style="display:flex; align-items:center; gap:0.8rem;">
+            <img src="Microsoft.png" alt="Microsoft" class="cert-logo" style="background:#fff;" />
+            <div>
+              <div class="edu-deg">Career Essentials in Software Development</div>
+              <div class="edu-sch">Microsoft &amp; LinkedIn</div>
+            </div>
           </div>
+          <span class="cert-arrow">▾</span>
         </div>
-        <div style="font-size:0.78rem; color:var(--muted); line-height:1.6;">Issued Apr 2025</div>
-        <a href="https://www.linkedin.com/learning/certificates/b8cca4a5c4d7f1978c10f9da64ca46de5e0e389797b797f05eaaf432256051a4" target="_blank" class="cert-btn">View Certificate ↗</a>
+        <div class="cert-body">
+          <div class="cert-date">Issued Apr 2025</div>
+          <a href="https://www.linkedin.com/learning/certificates/b8cca4a5c4d7f1978c10f9da64ca46de5e0e389797b797f05eaaf432256051a4" target="_blank" class="cert-btn">View Certificate ↗</a>
+        </div>
       </div>
 
     </div>
@@ -920,5 +1029,15 @@
     document.querySelectorAll('.fi').forEach(el => obs.observe(el));
   </script>
 
+  <script>
+    function toggleCert(header) {
+      const item = header.parentElement;
+      const isOpen = item.classList.contains('open');
+      // Close all
+      document.querySelectorAll('.cert-item.open').forEach(el => el.classList.remove('open'));
+      // Open clicked if it was closed
+      if (!isOpen) item.classList.add('open');
+    }
+  </script>
 </body>
 </html>
