@@ -9,3 +9,5 @@
 @keyframes profile-spin{to{transform:rotate(360deg)}}
 @media(max-width:600px){.profile-motion{width:65%}.profile-orbit:after{border-width:1px}}
 @media(prefers-reduced-motion:reduce){.profile-motion,.profile-orbit:after{animation:none!important}.profile-motion .portrait{transition:none}}
+
+nav .resume-brand{order:-1;display:flex;align-items:center;justify-content:center;flex:0 0 auto;background:#f2f0ed;border-radius:8px;padding:5px 9px;text-decoration:none;line-height:1}nav .resume-brand img{display:block;width:auto;height:42px;max-width:100%;object-fit:contain}@media(max-width:950px){nav .resume-brand img{height:36px}nav .resume-brand{padding:4px 8px}}
