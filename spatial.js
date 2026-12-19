@@ -1,1 +1,36 @@
-(()=>{const root=document.documentElement;let pending=false;function update(){const max=root.scrollHeight-innerHeight;root.style.setProperty('--progress',`${max>0?100*scrollY/max:0}%`);pending=false}if(!matchMedia('(pointer:coarse), (max-width:768px)').matches)addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(update)}},{passive:true});update();if(false){document.querySelectorAll('.sg,.cert-item').forEach(el=>el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',`${100*(e.clientX-r.left)/r.width}%`);el.style.setProperty('--my',`${100*(e.clientY-r.top)/r.height}%`)}))}if('IntersectionObserver'in window){const nav=[...document.querySelectorAll('.nav-links a')];const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)nav.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))}),{rootMargin:'-15% 0px -65% 0px'});document.querySelectorAll('section[id]').forEach(s=>obs.observe(s))}})();
+const backTop = document.querySelector(".up"),
+  progress = document.querySelector(".reading-progress");
+const navLinks = [...document.querySelectorAll(".nav-links a")];
+const sections = navLinks.map((a) => document.querySelector(a.hash));
+let pending = false,
+  current = -2;
+function updatePage() {
+  pending = false;
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const ratio = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+  let index = sections.reduce(
+    (i, s, j) => (s.getBoundingClientRect().top <= innerHeight * 0.32 ? j : i),
+    -1,
+  );
+  if (ratio >= 0.999) index = sections.length - 1;
+  if (current !== index) {
+    navLinks.forEach((a, i) => {
+      if (index === i) a.setAttribute("aria-current", "location");
+      else a.removeAttribute("aria-current");
+    });
+    current = index;
+  }
+  if (backTop.hidden !== scrollY < innerHeight * 0.7)
+    backTop.hidden = scrollY < innerHeight * 0.7;
+  if (innerWidth > 768) progress.style.transform = "scaleX(" + ratio + ")";
+}
+function queueUpdate() {
+  if (!pending) {
+    pending = true;
+    requestAnimationFrame(updatePage);
+  }
+}
+for (const event of ["scroll", "resize", "load"])
+  addEventListener(event, queueUpdate, { passive: true });
+document.addEventListener("toggle", queueUpdate, true);
+updatePage();
